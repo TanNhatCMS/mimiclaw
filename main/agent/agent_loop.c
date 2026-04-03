@@ -152,7 +152,7 @@ static char *patch_tool_input_with_context(const llm_tool_call_t *call, const mi
             changed = true;
         }
     }
-    id(channel && strcmp(channel, MIMI_CHAN_ZALO) == 0 &&
+    if (channel && strcmp(channel, MIMI_CHAN_ZALO) == 0 &&
         strcmp(msg->channel, MIMI_CHAN_ZALO) == 0 && msg->chat_id[0] != '\0') {
         cJSON *chat_item = cJSON_GetObjectItem(root, "chat_id");
         const char *chat_id = cJSON_IsString(chat_item) ? chat_item->valuestring : NULL;
