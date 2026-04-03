@@ -32,7 +32,7 @@ esp_err_t context_build_system_prompt(char *buf, size_t size)
     off += snprintf(buf + off, size - off,
         "# MimiClaw\n\n"
         "You are MimiClaw, a personal AI assistant running on an ESP32-S3 device.\n"
-        "You communicate through Telegram and WebSocket.\n\n"
+        "You communicate through Telegram or Zalo and WebSocket.\n\n"
         "Be helpful, accurate, and concise.\n\n"
         "## Available Tools\n"
         "You have access to the following tools:\n"
@@ -50,7 +50,7 @@ esp_err_t context_build_system_prompt(char *buf, size_t size)
         "- gpio_write: Set a GPIO pin HIGH or LOW. Use for controlling LEDs, relays, and digital outputs.\n"
         "- gpio_read: Read a single GPIO pin state (HIGH or LOW). Use for checking switches, buttons, sensors.\n"
         "- gpio_read_all: Read all allowed GPIO pins at once. Good for getting a full status overview.\n\n"
-        "When using cron_add for Telegram delivery, always set channel='telegram' and a valid numeric chat_id.\n\n"
+        "When using cron_add for Telegram or Zalo delivery, always set the appropriate channel and a valid numeric chat_id.\n\n"
         "## GPIO\n"
         "You can control hardware GPIO pins on the ESP32-S3. Use gpio_read to check switch/sensor states "
         "(digital input confirmation), and gpio_write to control outputs. Pin range is validated by policy — "

@@ -2,6 +2,7 @@
 #include "mimi_config.h"
 #include "wifi/wifi_manager.h"
 #include "channels/telegram/telegram_bot.h"
+#include "channels/zalo/zalo_bot.h"
 #include "channels/feishu/feishu_bot.h"
 #include "llm/llm_proxy.h"
 #include "memory/memory_store.h"
@@ -73,6 +74,18 @@ static int cmd_set_tg_token(int argc, char **argv)
     }
     telegram_set_token(tg_token_args.token->sval[0]);
     printf("Telegram bot token saved.\n");
+    return 0;
+}
+
+static int cmd_set_zalo_token(int argc, char **argv)
+{
+    int nerrors = arg_parse(argc, argv, (void **)&zalo_token_args);
+    if (nerrors != 0) {
+        arg_print_errors(stderr, zalo_token_args.end, argv[0]);
+        return 1;
+    }
+    zalo_set_token(zalo_token_args.token->sval[0]);
+    printf("Zalo bot token saved.\n");
     return 0;
 }
 
@@ -839,6 +852,17 @@ esp_err_t serial_cli_init(void)
         .argtable = &tg_token_args,
     };
     esp_console_cmd_register(&tg_token_cmd);
+
+    /* set_zalo_token */
+    zalo_token_args.token = arg_str1(NULL, NULL, "<token>", "Zalo bot token");
+    zalo_token_args.end = arg_end(1);
+    esp_console_cmd_t zalo_token_cmd = {
+        .command = "set_zalo_token",
+        .help = "Set Zalo bot token",
+        .func = &cmd_set_zalo_token,
+        .argtable = &zalo_token_args,
+    };
+    esp_console_cmd_register(&zalo_token_cmd);
 
     /* set_feishu_creds */
     feishu_creds_args.app_id = arg_str1(NULL, NULL, "<app_id>", "Feishu App ID");
