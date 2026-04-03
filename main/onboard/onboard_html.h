@@ -70,6 +70,15 @@ static const char ONBOARD_HTML[] =
 "<input id='tg_token' placeholder='123456:ABC-DEF...'>"
 "</div></div>"
 
+/* Zalo section */
+"<div class='card collapsed' id='sec-zalo'>"
+"<div class='card-hdr' onclick='toggle(this)'>Zalo Bot</div>"
+"<div class='card-body'>"
+"<label>Bot Token</label>"
+"<input id='zalo_token' placeholder='xxxx-xxxx-xxxx-xxxx'>"
+"</div></div>"
+
+
 /* Feishu section */
 "<div class='card collapsed' id='sec-feishu'>"
 "<div class='card-hdr' onclick='toggle(this)'>Feishu</div>"

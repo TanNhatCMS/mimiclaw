@@ -347,6 +347,9 @@ static esp_err_t http_post_save(httpd_req_t *req)
     /* Telegram */
     nvs_sync_field(root, "tg_token", MIMI_NVS_TG,     MIMI_NVS_KEY_TG_TOKEN);
 
+    /* Zalo */
+    nvs_sync_field(root, "zalo_token", MIMI_NVS_ZALO, MIMI_NVS_KEY_ZALO_TOKEN);
+
     /* Feishu */
     nvs_sync_field(root, "feishu_app_id",     MIMI_NVS_FEISHU, MIMI_NVS_KEY_FEISHU_APP_ID);
     nvs_sync_field(root, "feishu_app_secret", MIMI_NVS_FEISHU, MIMI_NVS_KEY_FEISHU_APP_SECRET);

@@ -42,6 +42,22 @@ static bool cron_sanitize_destination(cron_job_t *job)
             strncpy(job->chat_id, "cron", sizeof(job->chat_id) - 1);
             changed = true;
         }
+    } else if (strcmp(job->channel, MIMI_CHAN_ZALO) == 0) {
+        if (job->chat_id[0] == '\0' || strcmp(job->chat_id, "cron") == 0) {
+            ESP_LOGW(TAG, "Cron job %s has invalid zalo chat_id, fallback to system:cron",
+                     job->id[0] ? job->id : "<new>");
+            strncpy(job->channel, MIMI_CHAN_SYSTEM, sizeof(job->channel) - 1);
+            strncpy(job->chat_id, "cron", sizeof(job->chat_id) - 1);
+            changed = true;
+        }
+    } else if (strcmp(job->channel, MIMI_CHAN_FEISHU) == 0) {
+        if (job->chat_id[0] == '\0' || strcmp(job->chat_id, "cron") == 0) {
+            ESP_LOGW(TAG, "Cron job %s has invalid feishu chat_id, fallback to system:cron",
+                     job->id[0] ? job->id : "<new>");
+            strncpy(job->channel, MIMI_CHAN_SYSTEM, sizeof(job->channel) - 1);
+            strncpy(job->chat_id, "cron", sizeof(job->chat_id) - 1);
+            changed = true;
+        }
     } else if (job->chat_id[0] == '\0') {
         strncpy(job->chat_id, "cron", sizeof(job->chat_id) - 1);
         changed = true;

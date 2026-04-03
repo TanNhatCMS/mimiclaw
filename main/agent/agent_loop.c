@@ -73,16 +73,46 @@ static void append_turn_context_prompt(char *prompt, size_t size, const mimi_msg
         return;
     }
 
-    int n = snprintf(
+    if (strcmp(msg->channel, MIMI_CHAN_ZALO) == 0) {
+        int n = snprintf(
+            prompt + off, size - off,
+            "\n## Current Turn Context\n"
+            "- source_channel: %s\n"
+            "- source_chat_id: %s\n"
+            "- If using cron_add for Zalo in this turn, set channel='zalo' and chat_id to source_chat_id.\n"
+            "- Never use chat_id 'cron' for Zalo messages.\n",
+            msg->channel[0] ? msg->channel : "(unknown)",
+            msg->chat_id[0] ? msg->chat_id : "(empty)");
+
+        if (n < 0 || (size_t)n >= (size - off)) {
+            prompt[size - 1] = '\0';
+        }
+        return;
+    } else if (strcmp(msg->channel, MIMI_CHAN_TELEGRAM) == 0) {
+        int n = snprintf(
+            prompt + off, size - off,
+            "\n## Current Turn Context\n"
+            "- source_channel: %s\n"
+            "- source_chat_id: %s\n"
+            "- If using cron_add for Telegram in this turn, set channel='telegram' and chat_id to source_chat_id.\n"
+            "- Never use chat_id 'cron' for Telegram messages.\n",
+            msg->channel[0] ? msg->channel : "(unknown)",
+            msg->chat_id[0] ? msg->chat_id : "(empty)");
+
+        if (n < 0 || (size_t)n >= (size - off)) {
+            prompt[size - 1] = '\0';
+        }
+        return;
+    }
+
+     /* Default context if channel is unknown */
+     int n = snprintf(
         prompt + off, size - off,
         "\n## Current Turn Context\n"
         "- source_channel: %s\n"
-        "- source_chat_id: %s\n"
-        "- If using cron_add for Telegram in this turn, set channel='telegram' and chat_id to source_chat_id.\n"
-        "- Never use chat_id 'cron' for Telegram messages.\n",
+        "- source_chat_id: %s\n",
         msg->channel[0] ? msg->channel : "(unknown)",
         msg->chat_id[0] ? msg->chat_id : "(empty)");
-
     if (n < 0 || (size_t)n >= (size - off)) {
         prompt[size - 1] = '\0';
     }
@@ -113,7 +143,6 @@ static char *patch_tool_input_with_context(const llm_tool_call_t *call, const mi
         channel = msg->channel;
         changed = true;
     }
-
     if (channel && strcmp(channel, MIMI_CHAN_TELEGRAM) == 0 &&
         strcmp(msg->channel, MIMI_CHAN_TELEGRAM) == 0 && msg->chat_id[0] != '\0') {
         cJSON *chat_item = cJSON_GetObjectItem(root, "chat_id");
@@ -123,7 +152,15 @@ static char *patch_tool_input_with_context(const llm_tool_call_t *call, const mi
             changed = true;
         }
     }
-
+    id(channel && strcmp(channel, MIMI_CHAN_ZALO) == 0 &&
+        strcmp(msg->channel, MIMI_CHAN_ZALO) == 0 && msg->chat_id[0] != '\0') {
+        cJSON *chat_item = cJSON_GetObjectItem(root, "chat_id");
+        const char *chat_id = cJSON_IsString(chat_item) ? chat_item->valuestring : NULL;
+        if (!chat_id || chat_id[0] == '\0' || strcmp(chat_id, "cron") == 0) {
+            json_set_string(root, "chat_id", msg->chat_id);
+            changed = true;
+        }
+    }
     char *patched = NULL;
     if (changed) {
         patched = cJSON_PrintUnformatted(root);

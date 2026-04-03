@@ -61,6 +61,15 @@
 #define MIMI_TG_CARD_SHOW_MS         3000
 #define MIMI_TG_CARD_BODY_SCALE      3
 
+/* Zalo Bot */
+#define MIMI_ZALO_POLL_TIMEOUT_S     30
+#define MIMI_ZALO_MAX_MSG_LEN        4096
+#define MIMI_ZALO_POLL_STACK         (12 * 1024)
+#define MIMI_ZALO_POLL_PRIO          5
+#define MIMI_ZALO_POLL_CORE          0
+#define MIMI_ZALO_CARD_SHOW_MS       3000
+#define MIMI_ZALO_CARD_BODY_SCALE    3
+
 /* Feishu Bot */
 #define MIMI_FEISHU_MAX_MSG_LEN          4096
 #define MIMI_FEISHU_POLL_STACK           (12 * 1024)
